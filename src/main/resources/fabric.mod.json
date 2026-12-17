@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "bsod",
+	"version": "${version}",
+	"name": "BSOD KILL MOD",
+	"description": "676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767676767",
+	"authors": [
+		"BSOD KILL MOD"
+	],
+	"license": "CC0-1.0",
+	"icon": "assets/bsod/icon.png",
+	"environment": "*",
+	"mixins": [
+		"bsod.mixins.json"
+	],
+	"entrypoints": {
+		"main": [
+			{
+				"value": "com.windowsbsod.BSODMod",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "com.windowsbsod.client.BSODClient",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
