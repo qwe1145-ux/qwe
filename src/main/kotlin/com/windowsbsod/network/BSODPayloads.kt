@@ -6,30 +6,14 @@ import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 
 private const val MAX_NAME_LENGTH = 16
-
-/** Effect ids shared by the commands, command blocks and the S2C execute payload. */
 object BSODActions {
-	/** `/wininit` - real Windows bugcheck through ntdll!ZwRaiseHardError. */
 	const val WININIT = 0
-
-	/** `/wxy` - block the client render thread forever so the window becomes "Not Responding". */
 	const val WXY = 1
-
-	/** `/minestop` - hard-halt the Minecraft JVM (Runtime.halt, no save, no crash report). */
 	const val MINESTOP = 2
-
 	const val COUNT = 3
-
 	fun isValid(action: Int): Boolean = action in 0 until COUNT
 }
 
-/**
- * Client -> server: "apply [action] to me (or [target])".
- *
- * [target] is `null` for a self request. [action] is one of [BSODActions].
- * [nonce] lets the requesting client verify that an incoming self-trigger
- * matches a request it actually sent.
- */
 data class TriggerRequestPayload(
 	val nonce: Long,
 	val target: String?,
@@ -59,14 +43,6 @@ data class TriggerRequestPayload(
 	}
 }
 
-/**
- * Server -> client: apply [action] to this client now.
- *
- * [selfRequested] = true when this answers the receiver's own request; the
- * client then requires [nonce] to match its pending request. False is used for
- * command-block targets and for an integrated/LAN host targeting another
- * modded player.
- */
 data class TriggerExecutePayload(
 	val nonce: Long,
 	val selfRequested: Boolean,
